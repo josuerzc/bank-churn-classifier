@@ -77,9 +77,7 @@ def compute_vif(X: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
     vif_data = pd.DataFrame(
         {
             "feature": columns,
-            "VIF": [
-                variance_inflation_factor(X_numeric.values, i) for i in range(len(columns))
-            ],
+            "VIF": [variance_inflation_factor(X_numeric.values, i) for i in range(len(columns))],
         }
     )
     return vif_data.sort_values("VIF", ascending=False).reset_index(drop=True)
@@ -98,7 +96,7 @@ def build_selector(random_state: int = 42) -> SelectFromModel:
 if __name__ == "__main__":
     from sklearn.model_selection import train_test_split
 
-    from load_data import load_churn_data
+    from .load_data import load_churn_data
 
     df_raw = load_churn_data()
     df_clean = clean_data(df_raw)
@@ -123,6 +121,7 @@ if __name__ == "__main__":
     print(f"\nForma de X_train procesado: {X_train_proc.shape}")
     print(f"Forma de X_test procesado: {X_test_proc.shape}")
     print(f"\nColumnas de salida del preprocesador:\n{list(feature_names)}")
-    print(f"\nFeatures seleccionadas ({len(selected_features)}/{len(feature_names)}):\n{list(selected_features)}")
+    n_selected, n_total = len(selected_features), len(feature_names)
+    print(f"\nFeatures seleccionadas ({n_selected}/{n_total}):\n{list(selected_features)}")
     print(f"\nForma de X_train tras feature selection: {X_train_sel.shape}")
     print(f"Forma de X_test tras feature selection: {X_test_sel.shape}")

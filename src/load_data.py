@@ -6,10 +6,11 @@ desde Kaggle usando kagglehub (requiere tener configurado ~/.kaggle/kaggle.json)
 Dataset: https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling
 """
 
-from pathlib import Path
 import shutil
-import pandas as pd
+from pathlib import Path
+
 import kagglehub
+import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DATA_PATH = DATA_DIR / "Churn_Modelling.csv"
@@ -42,4 +43,5 @@ if __name__ == "__main__":
     print(df.head())
     print(f"\nFilas: {df.shape[0]}, Columnas: {df.shape[1]}")
     print(f"\nValores nulos por columna:\n{df.isnull().sum()}")
-    print(f"\nDistribución de la variable objetivo (Exited):\n{df['Exited'].value_counts(normalize=True)}")
+    exited_dist = df["Exited"].value_counts(normalize=True)
+    print(f"\nDistribución de la variable objetivo (Exited):\n{exited_dist}")

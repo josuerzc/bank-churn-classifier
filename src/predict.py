@@ -15,7 +15,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-from preprocess import clean_data
+from .preprocess import clean_data
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 MODEL_PATH = MODELS_DIR / "xgb_model.joblib"
@@ -57,7 +57,10 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "csv_path",
-        help="CSV con clientes nuevos (mismas columnas crudas que Churn_Modelling.csv, sin 'Exited').",
+        help=(
+            "CSV con clientes nuevos (mismas columnas crudas que "
+            "Churn_Modelling.csv, sin 'Exited')."
+        ),
     )
     args = parser.parse_args()
 
