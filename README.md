@@ -32,6 +32,27 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
+`src/` es un paquete de Python, así que sus módulos se ejecutan con `-m`
+desde la raíz del repo (no `python src/train.py`):
+
+```bash
+python -m src.train              # entrena y guarda modelo/preprocesador/métricas
+python -m src.predict clientes.csv  # predice churn para clientes nuevos
+```
+
+## Desarrollo (tests y lint)
+
+```bash
+pip install -r requirements-dev.txt
+pytest              # corre la suite de tests
+ruff check .        # lint
+ruff format .       # formateo
+pre-commit install  # corre ruff automáticamente antes de cada commit
+```
+
+Un workflow de GitHub Actions (`.github/workflows/ci.yml`) corre `ruff` y
+`pytest` automáticamente en cada push/PR a `main`.
+
 ## Nota sobre desbalance de clases
 
 El churn suele ser un evento minoritario (pocos clientes se van comparado

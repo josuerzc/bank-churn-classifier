@@ -30,9 +30,15 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 from xgboost import XGBClassifier
 
-from load_data import load_churn_data
-from preprocess import NUMERIC_COLS, build_preprocessor, clean_data, compute_vif, split_features_target
-from tune import tune_hyperparameters
+from .load_data import load_churn_data
+from .preprocess import (
+    NUMERIC_COLS,
+    build_preprocessor,
+    clean_data,
+    compute_vif,
+    split_features_target,
+)
+from .tune import tune_hyperparameters
 
 RANDOM_STATE = 42
 N_TRIALS = 50
