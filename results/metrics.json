@@ -1,0 +1,96 @@
+{
+  "random_state": 42,
+  "n_trials": 50,
+  "best_params": {
+    "n_estimators": 500,
+    "max_depth": 5,
+    "learning_rate": 0.010814255115065568,
+    "subsample": 0.7350260935364546,
+    "colsample_bytree": 0.6991871463392956,
+    "min_child_weight": 3,
+    "reg_alpha": 0.008847573492544884,
+    "reg_lambda": 0.016555027260670804,
+    "scale_pos_weight": 3.9079754601226995
+  },
+  "roc_auc_cv_train": 0.8670363378952336,
+  "roc_auc_train": 0.9131959626701082,
+  "roc_auc_test": 0.8695644797339713,
+  "train_test_auc_gap": 0.043631482936136834,
+  "vif_train": [
+    {
+      "feature": "NumOfProducts",
+      "VIF": 1.1070655147852262
+    },
+    {
+      "feature": "Balance",
+      "VIF": 1.1054533831154896
+    },
+    {
+      "feature": "Age",
+      "VIF": 1.0019979363658837
+    },
+    {
+      "feature": "EstimatedSalary",
+      "VIF": 1.0009887462811853
+    },
+    {
+      "feature": "Tenure",
+      "VIF": 1.0006834354421263
+    },
+    {
+      "feature": "CreditScore",
+      "VIF": 1.0002531872895306
+    }
+  ],
+  "features": [
+    "cat__Geography_Germany",
+    "cat__Geography_Spain",
+    "cat__Gender_Male",
+    "num__CreditScore",
+    "num__Age",
+    "num__Tenure",
+    "num__Balance",
+    "num__NumOfProducts",
+    "num__EstimatedSalary",
+    "remainder__HasCrCard",
+    "remainder__IsActiveMember",
+    "remainder__TieneBalance"
+  ],
+  "classification_report_test": {
+    "0": {
+      "precision": 0.9276595744680851,
+      "recall": 0.8210922787193974,
+      "f1-score": 0.8711288711288712,
+      "support": 1593.0
+    },
+    "1": {
+      "precision": 0.5169491525423728,
+      "recall": 0.7493857493857494,
+      "f1-score": 0.6118355065195586,
+      "support": 407.0
+    },
+    "accuracy": 0.8065,
+    "macro avg": {
+      "precision": 0.722304363505229,
+      "recall": 0.7852390140525733,
+      "f1-score": 0.7414821888242149,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.8440800036062027,
+      "recall": 0.8065,
+      "f1-score": 0.818362671430876,
+      "support": 2000.0
+    }
+  },
+  "confusion_matrix_test": [
+    [
+      1308,
+      285
+    ],
+    [
+      102,
+      305
+    ]
+  ]
+}

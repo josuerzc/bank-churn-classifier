@@ -12,8 +12,16 @@ porque tira columnas relevantes como IsActiveMember y Geography.
 XGBoost ya pondera la relevancia de cada feature internamente.
 
 Los hiperparámetros se buscan con Optuna (tune.py) vía CV en train.
+
+Al final, el modelo y el preprocesador se guardan en models/ (con joblib)
+y las métricas en results/metrics.json, para poder reusarlos desde
+predict.py sin reentrenar.
 """
 
+import json
+from pathlib import Path
+
+import joblib
 from sklearn.metrics import (
     classification_report,
     confusion_matrix,
@@ -28,6 +36,12 @@ from tune import tune_hyperparameters
 
 RANDOM_STATE = 42
 N_TRIALS = 50
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+MODEL_PATH = MODELS_DIR / "xgb_model.joblib"
+PREPROCESSOR_PATH = MODELS_DIR / "preprocessor.joblib"
+METRICS_PATH = RESULTS_DIR / "metrics.json"
 
 
 def train_model(X_train, y_train, params: dict) -> XGBClassifier:
@@ -79,9 +93,38 @@ if __name__ == "__main__":
     print("(gap > ~0.05 sugiere overfitting)\n")
 
     y_pred = model.predict(X_test_proc)
+    report = classification_report(y_test, y_pred, output_dict=True)
+    cm = confusion_matrix(y_test, y_pred)
 
     print(f"Features usadas ({len(feature_names)}):\n{list(feature_names)}\n")
     print("Reporte de clasificación (test):")
     print(classification_report(y_test, y_pred))
     print("Matriz de confusión (test):")
-    print(confusion_matrix(y_test, y_pred))
+    print(cm)
+
+    # --- Persistir modelo, preprocesador y métricas ---
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    joblib.dump(model, MODEL_PATH)
+    joblib.dump(preprocessor, PREPROCESSOR_PATH)
+
+    metrics = {
+        "random_state": RANDOM_STATE,
+        "n_trials": N_TRIALS,
+        "best_params": best_params,
+        "roc_auc_cv_train": best_cv_auc,
+        "roc_auc_train": train_auc,
+        "roc_auc_test": test_auc,
+        "train_test_auc_gap": train_auc - test_auc,
+        "vif_train": vif_df.to_dict(orient="records"),
+        "features": list(feature_names),
+        "classification_report_test": report,
+        "confusion_matrix_test": cm.tolist(),
+    }
+    with open(METRICS_PATH, "w", encoding="utf-8") as f:
+        json.dump(metrics, f, indent=2, ensure_ascii=False)
+
+    print(f"\nModelo guardado en: {MODEL_PATH}")
+    print(f"Preprocesador guardado en: {PREPROCESSOR_PATH}")
+    print(f"Métricas guardadas en: {METRICS_PATH}")
